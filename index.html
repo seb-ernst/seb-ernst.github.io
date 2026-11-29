@@ -29,7 +29,7 @@
       text-align: center;
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 600;
-      font-size: 1.5em;
+      font-size: 1.65em;
     }
 
     h2 {
@@ -84,6 +84,10 @@
 
     .content-section p:has(+ .button-group) {
       margin-bottom: 5px;
+    }
+
+    .intro-section {
+      padding-top: 16px;
     }
 
     .intro-section p {
@@ -172,8 +176,8 @@
       font-size: 0.85rem;
       line-height: 1.5;
       font-weight: 600;
-      color: rgb(50, 135, 184);
-      background: rgba(50, 135, 184, 0.1);
+      color: #a61b1b;
+      background: #fce8e8;
       border: 1px solid transparent;
       border-radius: 6px;
       padding: 1px 8px;
@@ -275,6 +279,10 @@
         width: min(100%, 300px);
         justify-self: center;
       }
+
+      .intro-section {
+        padding-top: 0;
+      }
     }
 
     @media (max-width: 499px) {
@@ -340,6 +348,7 @@
 
       <div class="button-group">
         <button class="button-style" onclick="toggleAbstract(this)">Abstract</button>
+        <a href="papers/ernst_jmp.pdf" target="_blank" rel="noopener noreferrer" class="button-style no-underline">Paper</a>
         <div class="abstract-text">
           Child care subsidies can generate large positive externalities by promoting human capital development. An important and understudied feature of their design is the extent to which recipients are shielded from price differences. Such shielding can generate social gains by encouraging the use of higher-quality care. When providers have market power, however, it may also lead to higher equilibrium prices, affecting both subsidized and unsubsidized families. Using administrative data and quasi-experimental variation from the United States, I show that reducing recipients' exposure to price differences shifts them toward providers with higher prices and higher quality ratings. Then, in a novel application of bunching methods, I estimate that providers charge 15 percent more when subsidy recipients are fully shielded from price differences than when they are fully exposed. To quantify the welfare effects of subsidy design, I estimate a structural model of child care demand and supply. I compare a benchmark policy based on federal guidelines, which substantially shields recipients from price differences, to an equally costly fixed subsidy that leaves them fully exposed to those differences. The benchmark policy shifts more subsidized children into high-quality care, but reduces both overall child care use and consumer surplus for subsidized and unsubsidized families. Finally, when quality is observable, I find that tying subsidies directly to quality is more efficient than tying subsidies to price across a wide range of policy specifications.  
         </div>
@@ -360,6 +369,7 @@
 
       <div class="button-group">
         <button class="button-style" onclick="toggleAbstract(this)">Abstract</button>
+        <a href="papers/EMSB_Targeting.pdf" target="_blank" rel="noopener noreferrer" class="button-style no-underline">Paper</a>
 
         <button type="button" class="button-style" aria-expanded="false" aria-controls="risk-presentations" onclick="togglePresentations(this)">Presentations</button>
 
@@ -427,6 +437,7 @@
 
       <div class="button-group">
         <button class="button-style" onclick="toggleAbstract(this)">Abstract</button>
+        <a href="papers/2024_EMS_RiskScores.pdf" target="_blank" rel="noopener noreferrer" class="button-style no-underline">Paper</a>
 
         <a href="https://www.openicpsr.org/openicpsr/project/198641/version/V1/view"
            target="_blank"
