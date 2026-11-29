@@ -25,7 +25,8 @@
 
     h1 {
       color: #000;
-      margin: 0 0 3px 0;
+      margin: 10px 0 0;
+      text-align: center;
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 600;
       font-size: 1.325em;
@@ -101,6 +102,10 @@
 
     h2 + p {
       margin-top: 0;
+    }
+
+    .profile-column {
+      padding-top: 16px;
     }
 
     .profile-photo {
@@ -214,12 +219,13 @@
     }
 
     .info-links {
-      margin-top: 15px;
+      margin-top: 6px;
       font-size: 0.95em;
       color: #555;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       gap: 20px;
     }
 
@@ -269,20 +275,12 @@
         width: min(100%, 300px);
         justify-self: center;
       }
-
-      .info-links {
-        justify-content: center;
-      }
     }
 
     @media (max-width: 499px) {
       body {
         font-size: 1rem;
         padding: 15px;
-      }
-
-      h1 {
-        text-align: center;
       }
 
       .button-group {
@@ -301,6 +299,7 @@
   <div class="page-layout content-section">
     <aside class="profile-column">
       <img src="images/photo1.jpg" alt="Sebastian Ernst" class="profile-photo">
+      <h1>Sebastian Ernst</h1>
 
       <div class="info-links">
         <div>
@@ -326,7 +325,6 @@
 
     <main>
       <div class="intro-section">
-        <h1>Sebastian Ernst</h1>
         <p>I am a PhD candidate in Economics at the London School of Economics. My research spans public economics, industrial organization, and labor economics, with a focus on the design and targeting of public programs.</p>
         <p>I am on the 2026-27 academic job market.</p>
       </div>
