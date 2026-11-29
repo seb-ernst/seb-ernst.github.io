@@ -16,7 +16,7 @@
 
     body {
       font-family: 'Inter', sans-serif;
-      max-width: 850px;
+      max-width: 1000px;
       margin: 0 auto;
       padding: 20px;
       line-height: 1.6;
@@ -104,10 +104,10 @@
     }
 
     .profile-photo {
-      width: 225px;
-      flex-shrink: 0;
+      display: block;
+      width: 100%;
       height: auto;
-      margin-right: 32px;
+      border-radius: 12px;
     }
 
     .coauthors {
@@ -251,11 +251,28 @@
       top: -2px;
     }
 
-    .intro-section {
-      display: flex;
-      align-items: center;
+    .page-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
       margin-top: 12px;
-      margin-bottom: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .page-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+      }
+
+      .profile-column {
+        width: min(100%, 300px);
+        justify-self: center;
+      }
+
+      .info-links {
+        justify-content: center;
+      }
     }
 
     @media (max-width: 499px) {
@@ -268,30 +285,9 @@
         text-align: center;
       }
 
-      .intro-section img {
-        width: 75vw;
-        margin-right: 0;
-        margin-bottom: 10px;
-      }
-
       .button-group {
         margin-left: 0;
         justify-content: flex-start;
-      }
-
-      .info-links {
-        font-size: 0.95em;
-      }
-
-      .intro-section {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-      }
-
-      .intro-section > div {
-        text-align: justify;
-        width: 100%;
       }
 
     }
@@ -302,148 +298,150 @@
 </head>
 
 <body>
-  <div class="content-section">
-    <div class="intro-section">
-      <img src="images/photo1.jpg" alt="Sebastian Ernst" class="profile-photo" style="border-radius: 12px;">
+  <div class="page-layout content-section">
+    <aside class="profile-column">
+      <img src="images/photo1.jpg" alt="Sebastian Ernst" class="profile-photo">
 
-      <div class="intro-text">
+      <div class="info-links">
+        <div>
+          <!-- Document icon -->
+          <svg class="icon-cv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          <a href="CV/cv_sebastian_ernst.pdf"
+             target="_blank">CV</a>
+        </div>
+
+        <div>
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2" ry="2"/>
+            <polyline points="3 7,12 13,21 7"/>
+          </svg>
+          <a id="email-address"
+             href="mailto:s.y.ernst@lse.ac.uk">s.y.ernst@lse.ac.uk</a>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="intro-section">
         <h1>Sebastian Ernst</h1>
         <p>I am a PhD candidate in Economics at the London School of Economics. My research spans public economics, industrial organization, and labor economics, with a focus on the design and targeting of public programs.</p>
         <p>I am on the 2026-27 academic job market.</p>
+      </div>
 
-        <div class="info-links">
-          <div>
-            <!-- Document icon -->
-            <svg class="icon-cv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-            </svg>
-            <a href="CV/cv_sebastian_ernst.pdf"
-               target="_blank">CV</a>
-          </div>
+      <h2>Working Papers</h2>
 
-          <div>
-            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="5" width="18" height="14" rx="2" ry="2"/>
-              <polyline points="3 7,12 13,21 7"/>
-            </svg>
-            <a id="email-address"
-               href="mailto:s.y.ernst@lse.ac.uk">s.y.ernst@lse.ac.uk</a>
-          </div>
+      <p>
+        <a href="papers/ernst_jmp.pdf"
+           target="_blank"
+           class="paper-link">Caring What It Costs: Subsidy Design in Child Care</a>
+        <span class="jmp-tag" style="margin-left: 4px;">Job Market Paper</span>
+      </p>
+
+      <div class="button-group">
+        <button class="button-style" onclick="toggleAbstract(this)">Abstract</button>
+        <div class="abstract-text">
+          Child care subsidies can generate large positive externalities by promoting human capital development. An important and understudied feature of their design is the extent to which recipients are shielded from price differences. Such shielding can generate social gains by encouraging the use of higher-quality care. When providers have market power, however, it may also lead to higher equilibrium prices, affecting both subsidized and unsubsidized families. Using administrative data and quasi-experimental variation from the United States, I show that reducing recipients' exposure to price differences shifts them toward providers with higher prices and higher quality ratings. Then, in a novel application of bunching methods, I estimate that providers charge 15 percent more when subsidy recipients are fully shielded from price differences than when they are fully exposed. To quantify the welfare effects of subsidy design, I estimate a structural model of child care demand and supply. I compare a benchmark policy based on federal guidelines, which substantially shields recipients from price differences, to an equally costly fixed subsidy that leaves them fully exposed to those differences. The benchmark policy shifts more subsidized children into high-quality care, but reduces both overall child care use and consumer surplus for subsidized and unsubsidized families. Finally, when quality is observable, I find that tying subsidies directly to quality is more efficient than tying subsidies to price across a wide range of policy specifications.  
         </div>
       </div>
-    </div>
 
-    <h2>Working Papers</h2>
-
-    <p>
-      <a href="papers/ernst_jmp.pdf"
-         target="_blank"
-         class="paper-link">Caring What It Costs: Subsidy Design in Child Care</a>
-      <span class="jmp-tag" style="margin-left: 4px;">Job Market Paper</span>
-    </p>
-
-    <div class="button-group">
-      <button class="button-style" onclick="toggleAbstract(this)">Abstract</button>
-      <div class="abstract-text">
-        Child care subsidies can generate large positive externalities by promoting human capital development. An important and understudied feature of their design is the extent to which recipients are shielded from price differences. Such shielding can generate social gains by encouraging the use of higher-quality care. When providers have market power, however, it may also lead to higher equilibrium prices, affecting both subsidized and unsubsidized families. Using administrative data and quasi-experimental variation from the United States, I show that reducing recipients' exposure to price differences shifts them toward providers with higher prices and higher quality ratings. Then, in a novel application of bunching methods, I estimate that providers charge 15 percent more when subsidy recipients are fully shielded from price differences than when they are fully exposed. To quantify the welfare effects of subsidy design, I estimate a structural model of child care demand and supply. I compare a benchmark policy based on federal guidelines, which substantially shields recipients from price differences, to an equally costly fixed subsidy that leaves them fully exposed to those differences. The benchmark policy shifts more subsidized children into high-quality care, but reduces both overall child care use and consumer surplus for subsidized and unsubsidized families. Finally, when quality is observable, I find that tying subsidies directly to quality is more efficient than tying subsidies to price across a wide range of policy specifications.  
-      </div>
-    </div>
-
-    <p>
-      <a href="papers/EMSB_Targeting.pdf"
-         target="_blank"
-         class="paper-link">At-Risk or Responsive? Targeting in Unemployment Policy</a>
-      <span class="coauthors">
-        with
-        <a href="https://sites.google.com/view/andreasimueller/"
-           target="_blank">Andreas I. Mueller</a>,
-        <a href="https://personal.lse.ac.uk/spinnewi/"
-           target="_blank">Johannes Spinnewijn</a> and Joost Bollens
-      </span>
-    </p>
-
-    <div class="button-group">
-      <button class="button-style" onclick="toggleAbstract(this)">Abstract</button>
-
-      <button type="button" class="button-style" aria-expanded="false" aria-controls="risk-presentations" onclick="togglePresentations(this)">Presentations</button>
-
-      <div class="coverage-links">
-        <span>Coverage:</span>
-        <span><a href="https://www.standaard.be/economie/klassieke-begeleiding-werkt-niet-bij-langdurig-werklozen-blijkt-uit-studie-aanpak-kan-drie-keer-efficienter/163151196.html"
+      <p>
+        <a href="papers/EMSB_Targeting.pdf"
            target="_blank"
-           rel="noopener noreferrer">De Standaard</a>, <a href="https://cepr.org/voxeu/columns/risk-or-responsive-rethinking-unemployment-policy"
+           class="paper-link">At-Risk or Responsive? Targeting in Unemployment Policy</a>
+        <span class="coauthors">
+          with
+          <a href="https://sites.google.com/view/andreasimueller/"
+             target="_blank">Andreas I. Mueller</a>,
+          <a href="https://personal.lse.ac.uk/spinnewi/"
+             target="_blank">Johannes Spinnewijn</a> and Joost Bollens
+        </span>
+      </p>
+
+      <div class="button-group">
+        <button class="button-style" onclick="toggleAbstract(this)">Abstract</button>
+
+        <button type="button" class="button-style" aria-expanded="false" aria-controls="risk-presentations" onclick="togglePresentations(this)">Presentations</button>
+
+        <div class="coverage-links">
+          <span>Coverage:</span>
+          <span><a href="https://www.standaard.be/economie/klassieke-begeleiding-werkt-niet-bij-langdurig-werklozen-blijkt-uit-studie-aanpak-kan-drie-keer-efficienter/163151196.html"
+             target="_blank"
+             rel="noopener noreferrer">De Standaard</a>, <a href="https://cepr.org/voxeu/columns/risk-or-responsive-rethinking-unemployment-policy"
+             target="_blank"
+             rel="noopener noreferrer">VoxEU</a></span>
+        </div>
+
+        <div class="abstract-text">
+          This paper evaluates the use of algorithmic risk profiling to direct job search support toward individuals most at risk of long-term unemployment. Using three regression discontinuity designs and rich administrative data from the Flemish Public Employment Service (VDAB) in Belgium, we address two key dimensions: whom and when to target. First, job search counseling raises employment on average, but treatment effects decline sharply with predicted risk. This reveals a fundamental trade-off between targeting those most at risk and those most responsive to intervention. Second, we find no evidence that treatment effects depreciate at the individual level, but strong dynamic selection: as spells lengthen, surviving job seekers have both higher baseline risk and lower treatment responsiveness, with opposing implications for the returns to treatment. We develop and calibrate a conceptual framework for optimal targeting that highlights the key role of the ratio of predicted treatment effects to predicted job-finding probabilities. Targeting rules combining both objects substantially outperform the status quo, yielding welfare gains nearly three times as large as those from random assignment, while targeting on risk scores alone performs worse than random assignment.
+        </div>
+
+        <div id="risk-presentations" class="presentations-text" hidden>
+          Central Planning Bureau of the Netherlands, Cornell University, Ghent University, IFAU in Uppsala, LMU Munich, LSE, NBER Summer Institute joint Labor/Public Finance session, the Tinbergen Institute in Rotterdam, the University of Copenhagen, the University of Essex, the Université libre de Bruxelles, the University of Zurich and the VDAB.
+        </div>
+      </div>
+
+      <h2>Work in Progress</h2>
+
+      <p>
+        <span class="paper-title">Hiring Subsidies for Older Job Seekers: Evidence from Belgium</span>
+        <span class="coauthors">with Joost Bollens</span>
+      </p>
+
+      <div class="button-group">
+        <button class="button-style" onclick="toggleAbstract(this)">Abstract</button>
+
+        <div class="abstract-text">
+          Older job seekers face a heightened risk of long-term unemployment. Can targeted hiring subsidies improve their employment prospects? We study a Belgian subsidy that reduces employer social security contributions for hiring unemployed workers aged 55 or older. Using administrative data on all unemployment spells in Flanders, Belgium and a regression discontinuity design at the eligibility threshold, we find that the subsidy increases the probability of employment after three months by approximately 5 percentage points, with no detectable indirect effects on ineligible job seekers. These findings suggest that targeted hiring subsidies can improve older workers’ reemployment prospects without large adverse effects on the unsubsidized population.
+        </div>
+      </div>
+
+      <p>
+        <span class="paper-title">Targeted Subsidy Design with Price Discrimination: Evidence from Rental Housing</span>
+      </p>
+
+      <div class="button-group">
+        <button class="button-style" onclick="toggleAbstract(this)">Abstract</button>
+
+        <div class="abstract-text">
+          Rental housing subsidies can improve housing affordability but may raise rents in equilibrium. This paper explores whether this equilibrium effect depends on the extent to which a subsidy shields recipients from rent differences across units. An important feature of rental housing markets is that landlords can charge different rents to subsidized and unsubsidized tenants. In a static model with constant marginal cost, landlords set rents independently for the two groups. Reducing recipients’ exposure to rent differences can therefore raise rents for subsidized tenants while leaving them unchanged for unsubsidized tenants. When landlords face capacity constraints and must wait for tenants to arrive, however, pricing for the two groups is no longer independent. Instead, the more landlords can charge subsidy recipients, the more valuable it becomes to leave a unit vacant while waiting for a subsidized tenant. This raises the opportunity cost of renting to an unsubsidized tenant today, leading landlords to charge unsubsidized tenants higher rents as well. Using rental listing data from New York City, I observe bunching in the distribution of advertised rents at kinks in the subsidy schedule, consistent with this mechanism.
+        </div>
+      </div>
+
+      <h2>Publications</h2>
+
+      <p>
+        <a href="papers/2024_EMS_RiskScores.pdf"
            target="_blank"
-           rel="noopener noreferrer">VoxEU</a></span>
+           class="paper-link">Risk Scores for Long-Term Unemployment and the Assignment to Job Search Counseling</a>
+        <span class="coauthors">
+          with
+          <a href="https://sites.google.com/view/andreasimueller/"
+             target="_blank">Andreas I. Mueller</a>
+          and
+          <a href="https://personal.lse.ac.uk/spinnewi/"
+             target="_blank">Johannes Spinnewijn</a>,
+        </span>
+        <em>AEA Papers and Proceedings</em>, 114: 572–76, May 2024
+      </p>
+
+      <div class="button-group">
+        <button class="button-style" onclick="toggleAbstract(this)">Abstract</button>
+
+        <a href="https://www.openicpsr.org/openicpsr/project/198641/version/V1/view"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="button-style no-underline">
+          Replication Package ↗
+        </a>
+
+        <div class="abstract-text">
+          This paper analyses how risk profiling is used to assign unemployed job seekers to job search counseling in Flanders, Belgium. We compare algorithmic selection to self-selection and selection by job search counselors. We discuss practical challenges for the implementation of risk profiling and highlight avenues for further research. We find that algorithmic assignment is used for only a small fraction of the sample and that job search counselors appear to have valuable private information on job seekers' reemployment prospects beyond what is captured by the algorithmic risk score.
+        </div>
       </div>
-
-      <div class="abstract-text">
-        This paper evaluates the use of algorithmic risk profiling to direct job search support toward individuals most at risk of long-term unemployment. Using three regression discontinuity designs and rich administrative data from the Flemish Public Employment Service (VDAB) in Belgium, we address two key dimensions: whom and when to target. First, job search counseling raises employment on average, but treatment effects decline sharply with predicted risk. This reveals a fundamental trade-off between targeting those most at risk and those most responsive to intervention. Second, we find no evidence that treatment effects depreciate at the individual level, but strong dynamic selection: as spells lengthen, surviving job seekers have both higher baseline risk and lower treatment responsiveness, with opposing implications for the returns to treatment. We develop and calibrate a conceptual framework for optimal targeting that highlights the key role of the ratio of predicted treatment effects to predicted job-finding probabilities. Targeting rules combining both objects substantially outperform the status quo, yielding welfare gains nearly three times as large as those from random assignment, while targeting on risk scores alone performs worse than random assignment.
-      </div>
-
-      <div id="risk-presentations" class="presentations-text" hidden>
-        Central Planning Bureau of the Netherlands, Cornell University, Ghent University, IFAU in Uppsala, LMU Munich, LSE, NBER Summer Institute joint Labor/Public Finance session, the Tinbergen Institute in Rotterdam, the University of Copenhagen, the University of Essex, the Université libre de Bruxelles, the University of Zurich and the VDAB.
-      </div>
-    </div>
-
-    <h2>Work in Progress</h2>
-
-    <p>
-      <span class="paper-title">Hiring Subsidies for Older Job Seekers: Evidence from Belgium</span>
-      <span class="coauthors">with Joost Bollens</span>
-    </p>
-
-    <div class="button-group">
-      <button class="button-style" onclick="toggleAbstract(this)">Abstract</button>
-
-      <div class="abstract-text">
-        Older job seekers face a heightened risk of long-term unemployment. Can targeted hiring subsidies improve their employment prospects? We study a Belgian subsidy that reduces employer social security contributions for hiring unemployed workers aged 55 or older. Using administrative data on all unemployment spells in Flanders, Belgium and a regression discontinuity design at the eligibility threshold, we find that the subsidy increases the probability of employment after three months by approximately 5 percentage points, with no detectable indirect effects on ineligible job seekers. These findings suggest that targeted hiring subsidies can improve older workers’ reemployment prospects without large adverse effects on the unsubsidized population.
-      </div>
-    </div>
-
-    <p>
-      <span class="paper-title">Targeted Subsidy Design with Price Discrimination: Evidence from Rental Housing</span>
-    </p>
-
-    <div class="button-group">
-      <button class="button-style" onclick="toggleAbstract(this)">Abstract</button>
-
-      <div class="abstract-text">
-        Rental housing subsidies can improve housing affordability but may raise rents in equilibrium. This paper explores whether this equilibrium effect depends on the extent to which a subsidy shields recipients from rent differences across units. An important feature of rental housing markets is that landlords can charge different rents to subsidized and unsubsidized tenants. In a static model with constant marginal cost, landlords set rents independently for the two groups. Reducing recipients’ exposure to rent differences can therefore raise rents for subsidized tenants while leaving them unchanged for unsubsidized tenants. When landlords face capacity constraints and must wait for tenants to arrive, however, pricing for the two groups is no longer independent. Instead, the more landlords can charge subsidy recipients, the more valuable it becomes to leave a unit vacant while waiting for a subsidized tenant. This raises the opportunity cost of renting to an unsubsidized tenant today, leading landlords to charge unsubsidized tenants higher rents as well. Using rental listing data from New York City, I observe bunching in the distribution of advertised rents at kinks in the subsidy schedule, consistent with this mechanism.
-      </div>
-    </div>
-
-    <h2>Publications</h2>
-
-    <p>
-      <a href="papers/2024_EMS_RiskScores.pdf"
-         target="_blank"
-         class="paper-link">Risk Scores for Long-Term Unemployment and the Assignment to Job Search Counseling</a>
-      <span class="coauthors">
-        with
-        <a href="https://sites.google.com/view/andreasimueller/"
-           target="_blank">Andreas I. Mueller</a>
-        and
-        <a href="https://personal.lse.ac.uk/spinnewi/"
-           target="_blank">Johannes Spinnewijn</a>,
-      </span>
-      <em>AEA Papers and Proceedings</em>, 114: 572–76, May 2024
-    </p>
-
-    <div class="button-group">
-      <button class="button-style" onclick="toggleAbstract(this)">Abstract</button>
-
-      <a href="https://www.openicpsr.org/openicpsr/project/198641/version/V1/view"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="button-style no-underline">
-        Replication Package ↗
-      </a>
-
-      <div class="abstract-text">
-        This paper analyses how risk profiling is used to assign unemployed job seekers to job search counseling in Flanders, Belgium. We compare algorithmic selection to self-selection and selection by job search counselors. We discuss practical challenges for the implementation of risk profiling and highlight avenues for further research. We find that algorithmic assignment is used for only a small fraction of the sample and that job search counselors appear to have valuable private information on job seekers' reemployment prospects beyond what is captured by the algorithmic risk score.
-      </div>
-    </div>
+    </main>
   </div>
 
   <script>
